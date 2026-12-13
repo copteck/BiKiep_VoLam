@@ -1,0 +1,6 @@
+# Sinh ra bởi BuildBundlerMinifier từ node_modules
+wwwroot/css/*.bundle.css
+wwwroot/js/*.bundle.js
+node_modules/
+# Báo cáo người dùng lưu từ Designer (giữ .gitkeep)
+ReportsStore/*.repx

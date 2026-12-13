@@ -1,0 +1,25 @@
+@model string
+@{
+    ViewData["Title"] = "Xem báo cáo";
+    var tenBaoCao = ViewData["TenBaoCao"] as string ?? "";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/thirdparty.bundle.css" />
+    <link rel="stylesheet" href="~/css/viewer.part.bundle.css" />
+    <script src="~/js/reporting.thirdparty.bundle.js"></script>
+    <script src="~/js/viewer.part.bundle.js"></script>
+    <script src="~/js/congphap.js" asp-append-version="true"></script>
+    <script>window.CongPhap.tenBaoCao = @Json.Serialize(tenBaoCao);</script>
+}
+
+@{
+    var viewer = Html.DevExpress().WebDocumentViewer("DocumentViewer")
+        .Height("calc(100vh - 64px)")
+        .ClientSideEvents(e => e
+            .CustomizeLocalization("CongPhap.customizeLocalization")
+            .CustomizeMenuActions("CongPhap.customizeViewerMenu")
+            .DocumentReady("CongPhap.onDocumentReady")
+            .ParametersSubmitted("CongPhap.onParametersSubmitted"))
+        .Bind(Model);
+}
+@viewer

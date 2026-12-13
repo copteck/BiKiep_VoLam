@@ -1,0 +1,36 @@
+@model IReadOnlyList<BaoCaoInfo>
+@{
+    ViewData["Title"] = "Mục lục chiêu thức";
+}
+<section class="cp-intro">
+    <h1>Cửu Trọng Thiên · DevExpress Report trên ASP.NET Core</h1>
+    <p>Mỗi báo cáo dưới đây là một chiêu thức, ứng với một tầng trong
+       <code>docs/CONG_PHAP_DEVEXPRESS_REPORT.md</code>. Mở <b>Xem</b> để luyện, mở <b>Designer</b> để sửa chiêu,
+       hoặc gọi thẳng <b>API</b> để xuất file.</p>
+</section>
+
+<div class="cp-grid">
+    @foreach (var r in Model)
+    {
+        <article class="cp-card">
+            <span class="cp-tang">@r.Tang</span>
+            <h2>@r.TenHienThi</h2>
+            <p>@r.MoTa</p>
+            <div class="cp-actions">
+                <a class="cp-btn" asp-action="Viewer" asp-route-id="@r.Ten">Xem</a>
+                <a class="cp-btn cp-btn-ghost" asp-action="Designer" asp-route-id="@r.Ten">Designer</a>
+                <a class="cp-btn cp-btn-ghost" href="~/api/baocao/@r.Ten/pdf">PDF</a>
+                <a class="cp-btn cp-btn-ghost" href="~/api/baocao/@r.Ten/xlsx">Excel</a>
+            </div>
+        </article>
+    }
+</div>
+
+<section class="cp-intro">
+    <h3>Tuyệt kỹ deep-link (gán sẵn tham số qua URL)</h3>
+    <ul>
+        <li><a href="~/Home/Viewer?id=R02_HopDongTheoChiNhanh&pChiNhanh=HN&pTuNgay=2026-03-01&pDenNgay=2026-06-30">Hợp đồng chi nhánh Hà Nội, quý 2</a></li>
+        <li><a href="~/Home/Viewer?id=R02_HopDongTheoChiNhanh&pChiNhanh=HCM&pHienChiTiet=false">Hợp đồng TP.HCM, ẩn chi tiết kỳ phí</a></li>
+        <li><a href="~/api/baocao/R03_PhieuThu/pdf?pSoPhieu=PT2026-0001">PDF phiếu thu PT2026-0001 qua API</a></li>
+    </ul>
+</section>

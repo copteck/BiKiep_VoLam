@@ -1,0 +1,14 @@
+{
+  "name": "report-congphap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client assets cho DevExpress Web Document Viewer & Report Designer. Phiên bản DevExpress phải trùng DevExpressVersion trong .csproj",
+  "dependencies": {
+    "@devexpress/analytics-core": "24.2.3",
+    "devexpress-reporting": "24.2.3",
+    "devextreme-dist": "24.2.3",
+    "ace-builds": "^1.32.0",
+    "jquery": "^3.7.1",
+    "knockout": "^3.5.1"
+  }
+}

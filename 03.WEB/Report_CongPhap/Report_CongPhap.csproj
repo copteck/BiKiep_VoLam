@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    BÍ KÍP DEVEXPRESS REPORT - dự án luyện công
+    Đổi phiên bản DevExpress ở MỘT chỗ duy nhất: DevExpressVersion.
+    Phiên bản npm trong package.json PHẢI trùng với số này (xem Tầng 9 - Tẩu hỏa nhập ma).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Report_CongPhap</RootNamespace>
+    <DevExpressVersion>24.2.3</DevExpressVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="$(DevExpressVersion)" />
+    <!-- Gộp file JS/CSS của npm theo bundleconfig.json mỗi lần build -->
+    <PackageReference Include="BuildBundlerMinifier" Version="3.2.449" />
+  </ItemGroup>
+
+  <!-- Chạy trên Linux/macOS/Docker: DevExpress vẽ bằng Skia thay cho GDI+ -->
+  <ItemGroup Condition="!$([MSBuild]::IsOSPlatform('Windows'))">
+    <PackageReference Include="DevExpress.Drawing.Skia" Version="$(DevExpressVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="ReportsStore\**" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Tự chạy npm install lần đầu để có devexpress-reporting, devextreme... -->
+  <Target Name="CongPhapNpmInstall" BeforeTargets="BeforeBuild" Condition="!Exists('node_modules')">
+    <Message Importance="high" Text="Đang npm install (chỉ chạy lần đầu)..." />
+    <Exec Command="npm install" />
+  </Target>
+
+</Project>

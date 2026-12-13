@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Bí Kíp DevExpress Report</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @* Mỗi trang tự nạp bundle của viewer/designer ở section này (phải nằm trong <head>) *@
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <header class="cp-header">
+        <a class="cp-brand" asp-controller="Home" asp-action="Index">☯ Bí Kíp DevExpress Report</a>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Mục lục</a>
+            <a asp-controller="Home" asp-action="Viewer">Xem báo cáo</a>
+            <a asp-controller="Home" asp-action="Designer">Designer</a>
+        </nav>
+    </header>
+    <main class="cp-main">
+        @RenderBody()
+    </main>
+</body>
+</html>

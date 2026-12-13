@@ -1,0 +1,28 @@
+@model DesignerModel
+@{
+    ViewData["Title"] = "Thiết kế báo cáo";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/thirdparty.bundle.css" />
+    <link rel="stylesheet" href="~/css/viewer.part.bundle.css" />
+    <link rel="stylesheet" href="~/css/designer.part.bundle.css" />
+    <script src="~/js/reporting.thirdparty.bundle.js"></script>
+    <script src="~/js/viewer.part.bundle.js"></script>
+    <script src="~/js/designer.part.bundle.js"></script>
+    <script src="~/js/congphap.js" asp-append-version="true"></script>
+}
+
+@{
+    var designer = Html.DevExpress().ReportDesigner("reportDesigner")
+        .Height("calc(100vh - 64px)")
+        .ClientSideEvents(e => e
+            .CustomizeLocalization("CongPhap.customizeLocalization")
+            .CustomizeMenuActions("CongPhap.customizeDesignerMenu"))
+        .DataSources(ds =>
+        {
+            foreach (var kv in Model.DataSources)
+                ds.Add(kv.Key, kv.Value);
+        })
+        .Bind(Model.ReportUrl);
+}
+@designer

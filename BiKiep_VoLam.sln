@@ -32,6 +32,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Winform", "Winform", "{F309
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsFormsApp", "Windowform\WindowsFormsApp\WindowsFormsApp.csproj", "{0893E4CE-9659-4743-B642-7A1D43DEE023}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Report_CongPhap", "03.WEB\Report_CongPhap\Report_CongPhap.csproj", "{7A3C5E21-4B9D-4F6A-9C2E-1D8B0F3A6E54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -68,11 +70,16 @@ Global
 		{0893E4CE-9659-4743-B642-7A1D43DEE023}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0893E4CE-9659-4743-B642-7A1D43DEE023}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0893E4CE-9659-4743-B642-7A1D43DEE023}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A3C5E21-4B9D-4F6A-9C2E-1D8B0F3A6E54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A3C5E21-4B9D-4F6A-9C2E-1D8B0F3A6E54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A3C5E21-4B9D-4F6A-9C2E-1D8B0F3A6E54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A3C5E21-4B9D-4F6A-9C2E-1D8B0F3A6E54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{7A3C5E21-4B9D-4F6A-9C2E-1D8B0F3A6E54} = {B8CFB35D-C9B3-4B02-BD6E-2BA462EEDD52}
 		{5B29D073-3B98-436E-800B-919455B1CF2A} = {B8CFB35D-C9B3-4B02-BD6E-2BA462EEDD52}
 		{097B47AF-6432-4B70-AFF7-0F57A4F22599} = {C40ADF34-7211-4F28-8A3C-B92006B76E15}
 		{C8DD26F0-3A9B-48BB-A62B-B7CDC64F9164} = {820AFE06-7B7C-447B-9493-F98AEC97808A}

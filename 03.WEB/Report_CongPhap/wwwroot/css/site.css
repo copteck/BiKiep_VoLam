@@ -1,0 +1,20 @@
+:root { --son: #8b1e1e; --giay: #fbf5ec; --muc: #2b2118; --vien: #c9b28f; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--muc); background: var(--giay); }
+.cp-header { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: var(--son); color: #fff; }
+.cp-header a { color: #fff; text-decoration: none; margin-left: 20px; }
+.cp-brand { font-weight: 700; font-size: 1.15rem; margin-left: 0 !important; }
+.cp-main { min-height: calc(100vh - 64px); }
+.cp-intro { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.cp-intro h1 { color: var(--son); }
+.cp-grid { max-width: 1100px; margin: 0 auto; padding: 0 24px 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.cp-card { background: #fff; border: 1px solid var(--vien); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; }
+.cp-card h2 { margin: 6px 0; font-size: 1.2rem; }
+.cp-card p { flex: 1; color: #5a4a3a; }
+.cp-tang { font-size: .8rem; color: var(--son); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.cp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cp-btn { padding: 6px 12px; border-radius: 6px; background: var(--son); color: #fff; text-decoration: none; font-size: .9rem; border: 1px solid var(--son); }
+.cp-btn-ghost { background: transparent; color: var(--son); }
+.cp-icon-download {
+    background: no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b1e1e' stroke-width='2'%3E%3Cpath d='M12 3v12m0 0l-5-5m5 5l5-5M4 19h16'/%3E%3C/svg%3E");
+}
